@@ -1,0 +1,200 @@
+:root{
+  --azul-principal:#9e1b1b;     /* Rojo institucional principal */
+  --azul-secundario:#7a0f0f;    /* Rojo oscuro */
+  --azul-claro:#c62828;         /* Rojo claro */
+
+  --verde-institucional:#0a7a2f;
+  --gris-fondo:#f4f6f9;
+  --blanco:#ffffff;
+  --texto:#1e293b;
+  --muted:#64748b;
+  --borde:#e2e8f0;
+  --shadow:0 10px 35px rgba(0,0,0,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+
+body{
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--gris-fondo);
+  color: var(--texto);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+  background: linear-gradient(135deg,var(--azul-principal),var(--azul-secundario));
+  padding:14px 0;
+}
+
+.navbar img{
+  height:48px;
+}
+
+.brand-title{
+  font-weight:700;
+  font-size:1.1rem;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+  background: linear-gradient(135deg,var(--azul-secundario),var(--azul-claro));
+  color:white;
+  padding:40px 0;
+  border-bottom-left-radius:28px;
+  border-bottom-right-radius:28px;
+  box-shadow: var(--shadow);
+}
+
+.hero h1,
+.hero h2{
+  font-weight:800;
+}
+
+/* ================= CARDS ================= */
+
+.card-pro{
+  background:var(--blanco);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:1px solid var(--borde);
+}
+
+.kpi-card{
+  background:white;
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+
+.kpi-value{
+  font-size:48px;
+  font-weight:800;
+  color:var(--azul-secundario);
+}
+
+.kpi-label{
+  font-weight:600;
+  color:var(--muted);
+}
+
+/* ================= FORM ================= */
+
+.form-control,
+.form-select{
+  border-radius:12px;
+  border:1px solid var(--borde);
+}
+
+.form-control:focus{
+  border-color:var(--azul-claro);
+  box-shadow:0 0 0 .2rem rgba(0,80,157,.15);
+}
+
+/* ================= BOTONES ================= */
+
+.btn-primary{
+  background:var(--azul-secundario);
+  border:none;
+}
+
+.btn-primary:hover{
+  background:var(--azul-principal);
+}
+
+.btn-success{
+  background:var(--verde-institucional);
+  border:none;
+}
+
+.btn-success:hover{
+  background:#066325;
+}
+
+.btn-ghost{
+  border:1px solid rgba(255,255,255,.4);
+  color:white;
+  background:transparent;
+}
+
+.btn-ghost:hover{
+  background:rgba(255,255,255,.15);
+}
+
+/* ================= BADGES ================= */
+
+.badge{
+  padding:6px 12px;
+  font-size:.75rem;
+  font-weight:600;
+  border-radius:999px;
+}
+
+.bg-warning{
+  background:#facc15 !important;
+  color:black !important;
+}
+
+.bg-primary{
+  background:var(--azul-claro) !important;
+}
+
+.bg-success{
+  background:var(--verde-institucional) !important;
+}
+
+/* ================= TABLA ================= */
+
+.table thead{
+  background:var(--azul-principal);
+  color:white;
+}
+
+.table-hover tbody tr:hover{
+  background:#f1f5f9;
+}
+
+/* ================= EVIDENCIA ================= */
+
+#dEvidencia img,
+#dEvidencia video{
+  width:100%;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  max-height:380px;
+  object-fit:contain;
+}
+
+/* ================= MAPA ================= */
+
+#mapa,
+#mapaDetalle{
+  border-radius:16px;
+  box-shadow:var(--shadow);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+  margin-top:40px;
+  background:var(--azul-principal);
+  color:white;
+  padding:15px 0;
+}
+/* ================= MAPA ================= */
+
+#mapa{
+  height: 420px;
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  margin-top: 10px;
+}
+
+#mapaDetalle{
+  height: 420px;
+  width: 100%;
+  border-radius: 16px;
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistema Oficial de Quejas - Ciudad de El Alto</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container d-flex justify-content-between align-items-center">
+    
+    <div class="d-flex align-items-center gap-3">
+      <img src="LOGO_GAMEA.png" alt="GAMEA Logo">
+      <div class="text-white">
+        <div class="fw-bold">Gobierno Autónomo Municipal de El Alto</div>
+        <small>Sistema Oficial de Gestión de Quejas Ciudadanas</small>
+      </div>
+    </div>
+
+    <div>
+      <a href="admin.html" class="btn btn-ghost">Panel Administrativo</a>
+    </div>
+
+  </div>
+</nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-lg-8">
+          <h1 class="m-0 fw-black">EL ALTO TE ESCUCHA</h1>
+          <p class="subtitle mb-0">Transparencia • Participación • Soluciones</p>
+        </div>
+        <div class="col-lg-4">
+          <div class="text-lg-end small text-white-50">
+            Consejo: selecciona ubicación con precisión (click en mapa o arrastra el pin).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI -->
+  <section class="kpi">
+    <div class="container">
+      <div class="kpi-card d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div>
+          <div class="kpi-value" id="contadorQuejas">0</div>
+          <div class="kpi-label">REPORTES REGISTRADOS</div>
+        </div>
+        <div class="small-muted">
+          Los reportes se guardan localmente (demo/presentación).<br/>
+          Para producción se conecta a un backend (API + BD).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <div class="container my-4">
+    <div class="card-pro p-4 p-lg-5">
+      <div class="d-flex flex-column flex-lg-row justify-content-between gap-2 align-items-start">
+        <div>
+          <h3 class="section-title mb-1">Registrar nueva queja</h3>
+          <div class="help-text">Completa la información y selecciona la ubicación exacta del reporte.</div>
+        </div>
+        <div class="small-muted">
+          Campos obligatorios: nombre, tipo, descripción y ubicación recomendada.
+        </div>
+      </div>
+
+      <hr class="my-4"/>
+
+      <form id="formQueja" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Nombre del ciudadano</label>
+            <input type="text" class="form-control" id="nombre" placeholder="Ej. Juan Pérez" required/>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Tipo de queja</label>
+            <select class="form-select" id="tipo" required>
+              <option value="Bache en calle">Bache en calle</option>
+              <option value="Cobro indebido">Cobro indebido</option>
+              <option value="Acto sospechoso">Acto sospechoso</option>
+              <option value="Problema institucional">Problema institucional</option>
+              <option value="Otro">Otro (especificar en descripción)</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold">Descripción detallada</label>
+            <textarea class="form-control" id="descripcion" rows="4" placeholder="Describe el hecho, referencias, puntos cercanos, etc." required></textarea>
+            <div class="small-muted mt-1">Tip: indica calle/avenida, zona, punto de referencia, y qué solución se espera.</div>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold">Adjuntar evidencia (imagen o video)</label>
+            <input type="file" class="form-control" id="archivo" accept="image/*,video/*"/>
+            <div class="small-muted mt-1">Se mostrará una vista previa. Para demo, se recomienda archivos pequeños (por localStorage).</div>
+          </div>
+
+          <div class="col-12">
+            <div class="preview-wrap">
+              <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                <div class="fw-semibold">Vista previa</div>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnQuitarArchivo" disabled>Quitar archivo</button>
+              </div>
+              <div class="small-muted mb-2" id="previewInfo">No hay archivo seleccionado.</div>
+              <div id="previewContainer"></div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="button" class="btn btn-primary" id="btnUbicacion">
+                📍 Usar mi ubicación actual
+              </button>
+              <button type="button" class="btn btn-outline-primary" id="btnCentrarElAlto">
+                🗺️ Centrar en El Alto
+              </button>
+              <span class="small-muted align-self-center" id="textoUbicacion">
+                Ubicación: <b id="latlngText">No seleccionada</b>
+              </span>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div id="mapa"></div>
+            <div class="small-muted mt-2">
+              • Click en el mapa para colocar el marcador<br/>
+              • Arrastra el marcador para ajustar con precisión
+            </div>
+          </div>
+
+          <div class="col-12 mt-2">
+            <button type="submit" class="btn btn-success w-100 btn-lg">
+              Enviar reporte
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="text-center py-3">
+    © 2026 Gobierno Autónomo Municipal de El Alto - Sistema de Quejas
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
